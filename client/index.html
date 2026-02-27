@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MedixoInfo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/2.0.0/modern-normalize.min.css"
+      integrity="sha512-gvCfyW2isjSSaKZV2G0ZdrF6P2UIdOoVtpHTeCC1FqhZqNzcAuj7i2DAo7wGoLDvkyCeeywzxF4vS5VQWvQF0g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      :root {
+        --bg: #050816;
+        --bg-elevated: #0b1020;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.15);
+        --text: #e5e7eb;
+        --text-muted: #9ca3af;
+        --border-subtle: rgba(148, 163, 184, 0.3);
+        --danger: #f97373;
+        --radius-lg: 16px;
+        --shadow-soft: 0 22px 45px rgba(15, 23, 42, 0.8);
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+        background: radial-gradient(circle at top, #1d283a 0, #020617 45%, #000 100%);
+        color: var(--text);
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+
+      .shell {
+        width: 100%;
+        max-width: 1120px;
+        background: radial-gradient(circle at top left, #1d283a 0, #020617 52%);
+        border-radius: 32px;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        box-shadow: 0 30px 80px rgba(15, 23, 42, 0.95);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        padding: 20px 24px 16px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        backdrop-filter: blur(22px);
+        background: linear-gradient(120deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.85));
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        background: conic-gradient(from 180deg, #22d3ee, #4f46e5, #22d3ee);
+        padding: 2px;
+        position: relative;
+      }
+
+      .logo-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background: radial-gradient(circle at 30% 20%, #38bdf8 0, #020617 50%, #020617 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #e0f2fe;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.06em;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .brand-title {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+      }
+
+      .brand-pill {
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        color: #bae6fd;
+        letter-spacing: 0.12em;
+      }
+
+      .brand-subtitle {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .header-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .pill {
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        background: rgba(15, 23, 42, 0.9);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .pill-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.2);
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.2fr);
+        gap: 0;
+        padding: 0;
+        min-height: 520px;
+      }
+
+      @media (max-width: 880px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .pane {
+        padding: 20px 22px 22px;
+      }
+
+      .pane + .pane {
+        border-left: 1px solid rgba(148, 163, 184, 0.2);
+      }
+
+      @media (max-width: 880px) {
+        .pane + .pane {
+          border-left: none;
+          border-top: 1px solid rgba(148, 163, 184, 0.2);
+        }
+      }
+
+      .section-label {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .section-label::before {
+        content: "";
+        width: 20px;
+        height: 1px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.7), transparent);
+      }
+
+      .search-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+        align-items: center;
+      }
+
+      .search-input-wrap {
+        position: relative;
+        flex: 1;
+      }
+
+      .search-input {
+        width: 100%;
+        border-radius: 999px;
+        padding: 9px 14px 9px 32px;
+        border: 1px solid rgba(148, 163, 184, 0.55);
+        background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.95));
+        color: var(--text);
+        font-size: 13px;
+        outline: none;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.85);
+      }
+
+      .search-input::placeholder {
+        color: rgba(148, 163, 184, 0.9);
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 13px;
+        opacity: 0.9;
+      }
+
+      .filter-badge {
+        font-size: 11px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        background: rgba(15, 23, 42, 0.9);
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .filter-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #38bdf8;
+      }
+
+      .results-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+      }
+
+      .results-count strong {
+        color: #e0f2fe;
+      }
+
+      .list {
+        background: radial-gradient(circle at top left, #020617 0, #020617 50%);
+        border-radius: 18px;
+        border: 1px solid rgba(30, 64, 175, 0.7);
+        box-shadow: var(--shadow-soft);
+        padding: 4px;
+        max-height: 360px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .list-scroll {
+        overflow-y: auto;
+        padding: 4px 2px 4px 1px;
+      }
+
+      .pill-tabs {
+        display: inline-flex;
+        border-radius: 999px;
+        border: 1px solid rgba(75, 85, 99, 0.9);
+        padding: 2px;
+        background: rgba(15, 23, 42, 0.8);
+        font-size: 11px;
+        gap: 2px;
+      }
+
+      .pill-tab {
+        padding: 4px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .pill-tab.active {
+        background: radial-gradient(circle at top left, #0ea5e9, #2563eb);
+        color: #e0f2fe;
+        box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.7);
+      }
+
+      .pill-tab-badge {
+        padding: 1px 6px;
+        border-radius: 999px;
+        font-size: 10px;
+        background: rgba(15, 23, 42, 0.75);
+        color: #bae6fd;
+      }
+
+      .chip-row {
+        margin-top: 10px;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        font-size: 11px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        color: var(--text-muted);
+      }
+
+      .medicine-item {
+        border-radius: 12px;
+        padding: 10px 10px;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: all 0.14s ease-out;
+      }
+
+      .medicine-item:hover {
+        border-color: rgba(56, 189, 248, 0.8);
+        background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.92));
+        box-shadow: 0 16px 40px rgba(8, 47, 73, 0.9);
+        transform: translateY(-1px);
+      }
+
+      .medicine-item.active {
+        border-color: rgba(56, 189, 248, 1);
+        background: linear-gradient(120deg, rgba(8, 47, 73, 0.9), rgba(15, 23, 42, 0.95));
+      }
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        background: radial-gradient(circle at 30% 10%, #e0f2fe 0, #0ea5e9 35%, #0f172a 100%);
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .item-main {
+        min-width: 0;
+      }
+
+      .item-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 2px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .item-subtitle {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+
+      .item-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 10px;
+      }
+
+      .badge {
+        padding: 2px 7px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.7);
+        background: rgba(15, 23, 42, 0.9);
+        color: #cbd5f5;
+      }
+
+      .badge-soft {
+        border-color: rgba(56, 189, 248, 0.6);
+        background: rgba(8, 47, 73, 0.95);
+        color: #e0f2fe;
+      }
+
+      .arrow {
+        font-size: 16px;
+        color: rgba(148, 163, 184, 0.85);
+      }
+
+      .divider {
+        height: 1px;
+        margin: 2px 0;
+        background: radial-gradient(circle at center, rgba(107, 114, 128, 0.6), transparent);
+      }
+
+      .empty-state {
+        padding: 36px 10px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      /* Detail panel */
+      .detail-card {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-subtle);
+        background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.96));
+        box-shadow: var(--shadow-soft);
+        padding: 14px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 0;
+      }
+
+      .detail-header {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .detail-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 18px;
+        background: radial-gradient(circle at 25% 15%, #f9fafb 0, #e0f2fe 32%, #0ea5e9 65%, #0f172a 100%);
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.95);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .detail-headings {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .detail-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+
+      .detail-subtitle {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+
+      .detail-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 11px;
+      }
+
+      .detail-meta-item {
+        border-radius: 999px;
+        padding: 3px 8px;
+        background: rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(148, 163, 184, 0.6);
+      }
+
+      .detail-body {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.5;
+        padding: 8px 4px 4px;
+      }
+
+      .detail-body strong {
+        color: #e5e7eb;
+      }
+
+      .detail-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      .tag {
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.7);
+        color: var(--text-muted);
+      }
+
+      .detail-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 4px;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .cta-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .btn {
+        border-radius: 999px;
+        border: none;
+        padding: 6px 12px;
+        font-size: 11px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background: linear-gradient(120deg, #0ea5e9, #2563eb);
+        color: #e0f2fe;
+        box-shadow: 0 15px 35px rgba(8, 47, 73, 0.9);
+      }
+
+      .btn-ghost {
+        background: rgba(15, 23, 42, 0.92);
+        color: var(--text-muted);
+        border: 1px solid rgba(148, 163, 184, 0.6);
+      }
+
+      .badge-status {
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(56, 189, 248, 0.9);
+        background: rgba(8, 47, 73, 0.96);
+        color: #e0f2fe;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #22c55e;
+      }
+
+      .status-dot.offline {
+        background: var(--danger);
+      }
+
+      .helper {
+        margin-top: 8px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.94);
+        border: 1px dashed rgba(148, 163, 184, 0.6);
+        font-size: 11px;
+        color: var(--text-muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .helper code {
+        font-size: 11px;
+        background: rgba(15, 23, 42, 0.96);
+        padding: 4px 6px;
+        border-radius: 7px;
+        border: 1px solid rgba(31, 41, 55, 0.9);
+        color: #e5e7eb;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script>
+      const { useState, useEffect, useMemo } = React;
+
+      const API_BASE = "http://localhost:5000";
+
+      const DEMO_MEDICINES = [
+        {
+          _id: "demo1",
+          name: "Paracetamol 500mg",
+          description:
+            "Paracetamol is a widely used analgesic and antipyretic. It helps relieve mild to moderate pain and reduce fever.",
+          saltComposition: "Paracetamol",
+          manufacturer: "Medixo Labs",
+          category: "Analgesic / Antipyretic",
+        },
+        {
+          _id: "demo2",
+          name: "Amoxicillin 500mg",
+          description:
+            "Amoxicillin is a broad-spectrum penicillin antibiotic used to treat various bacterial infections.",
+          saltComposition: "Amoxicillin",
+          manufacturer: "HealthCare Pharma",
+          category: "Antibiotic",
+        },
+        {
+          _id: "demo3",
+          name: "Cetirizine 10mg",
+          description:
+            "Cetirizine is a second-generation antihistamine used to relieve allergy symptoms such as sneezing and itching.",
+          saltComposition: "Cetirizine Hydrochloride",
+          manufacturer: "AllergoMed",
+          category: "Antihistamine",
+        },
+      ];
+
+      function firstLetter(name) {
+        return (name || "?").charAt(0).toUpperCase();
+      }
+
+      function App() {
+        const [query, setQuery] = useState("");
+        const [medicines, setMedicines] = useState([]);
+        const [selected, setSelected] = useState(null);
+        const [loading, setLoading] = useState(false);
+        const [error, setError] = useState(null);
+        const [backendOnline, setBackendOnline] = useState(null);
+
+        useEffect(() => {
+          async function checkBackend() {
+            try {
+              const res = await fetch(API_BASE + "/");
+              if (!res.ok) throw new Error("Status " + res.status);
+              setBackendOnline(true);
+              loadMedicines("");
+            } catch (e) {
+              console.warn("Backend not reachable, using demo data", e);
+              setBackendOnline(false);
+              setMedicines(DEMO_MEDICINES);
+              setSelected(DEMO_MEDICINES[0]);
+            }
+          }
+          checkBackend();
+        }, []);
+
+        async function loadMedicines(search) {
+          setLoading(true);
+          setError(null);
+          try {
+            const params = new URLSearchParams();
+            if (search) params.set("q", search);
+            params.set("limit", "25");
+            const res = await fetch(API_BASE + "/api/medicines?" + params.toString());
+            if (!res.ok) {
+              throw new Error("API error: " + res.status);
+            }
+            const data = await res.json();
+            const items = data.items || [];
+            setMedicines(items);
+            if (items.length && !selected) {
+              setSelected(items[0]);
+            } else if (items.length === 0) {
+              setSelected(null);
+            }
+          } catch (e) {
+            console.error(e);
+            setError(e.message);
+          } finally {
+            setLoading(false);
+          }
+        }
+
+        const filteredDemo = useMemo(() => {
+          if (backendOnline !== false) return [];
+          const q = query.trim().toLowerCase();
+          if (!q) return DEMO_MEDICINES;
+          return DEMO_MEDICINES.filter((m) => {
+            return (
+              m.name.toLowerCase().includes(q) ||
+              (m.saltComposition || "").toLowerCase().includes(q) ||
+              (m.category || "").toLowerCase().includes(q)
+            );
+          });
+        }, [query, backendOnline]);
+
+        const usingDemo = backendOnline === false;
+        const list = usingDemo ? filteredDemo : medicines;
+
+        const onSearchChange = (e) => {
+          const value = e.target.value;
+          setQuery(value);
+          if (!usingDemo) {
+            const trimmed = value.trim();
+            const timeout = setTimeout(() => {
+              loadMedicines(trimmed);
+            }, 300);
+            return () => clearTimeout(timeout);
+          }
+        };
+
+        const onItemClick = (item) => {
+          setSelected(item);
+        };
+
+        const totalCount = list.length;
+
+        return React.createElement(
+          "div",
+          { className: "shell" },
+          React.createElement(
+            "header",
+            null,
+            React.createElement(
+              "div",
+              { className: "brand" },
+              React.createElement(
+                "div",
+                { className: "logo" },
+                React.createElement("div", { className: "logo-inner" }, "Mx")
+              ),
+              React.createElement(
+                "div",
+                { className: "brand-text" },
+                React.createElement(
+                  "div",
+                  { className: "brand-title" },
+                  "MEDIXOINFO",
+                  React.createElement("span", { className: "brand-pill" }, "DRUG DATA ENGINE")
+                ),
+                React.createElement(
+                  "div",
+                  { className: "brand-subtitle" },
+                  "Search medicines by brand, salt composition, or category."
+                )
+              )
+            ),
+            React.createElement(
+              "div",
+              { className: "header-meta" },
+              React.createElement(
+                "div",
+                { className: "pill" },
+                React.createElement("span", { className: "pill-dot" }),
+                React.createElement("span", null, "Realtime lookup")
+              ),
+              React.createElement(
+                "div",
+                { className: "pill" },
+                React.createElement("span", null, usingDemo ? "DEMO DATA" : "LIVE API"),
+                React.createElement(
+                  "span",
+                  { style: { opacity: 0.7 } },
+                  "Node.js \u00b7 Express \u00b7 MongoDB"
+                )
+              )
+            )
+          ),
+          React.createElement(
+            "main",
+            null,
+            React.createElement(
+              "section",
+              { className: "pane" },
+              React.createElement("div", { className: "section-label" }, "MEDICINE DIRECTORY"),
+              React.createElement(
+                "div",
+                { className: "search-row" },
+                React.createElement(
+                  "div",
+                  { className: "search-input-wrap" },
+                  React.createElement("span", { className: "search-icon" }, "\uD83D\uDD0E"),
+                  React.createElement("input", {
+                    className: "search-input",
+                    placeholder: "Search by brand name, salt composition, or category...",
+                    value: query,
+                    onChange: onSearchChange,
+                  })
+                ),
+                React.createElement(
+                  "div",
+                  { className: "filter-badge" },
+                  React.createElement("span", { className: "filter-dot" }),
+                  React.createElement("span", null, "Indexed search")
+                )
+              ),
+              React.createElement(
+                "div",
+                { className: "results-meta" },
+                React.createElement(
+                  "div",
+                  { className: "results-count" },
+                  loading
+                    ? "Loading medicines..."
+                    : totalCount
+                    ? React.createElement(
+                        React.Fragment,
+                        null,
+                        React.createElement("strong", null, totalCount),
+                        " match",
+                        totalCount === 1 ? "" : "es",
+                        " found"
+                      )
+                    : "No results"
+                ),
+                React.createElement(
+                  "div",
+                  null,
+                  React.createElement(
+                    "div",
+                    { className: "pill-tabs" },
+                    React.createElement(
+                      "button",
+                      {
+                        className: "pill-tab active",
+                        type: "button",
+                      },
+                      React.createElement("span", null, "All medicines"),
+                      React.createElement(
+                        "span",
+                        { className: "pill-tab-badge" },
+                        totalCount.toString().padStart(2, "0")
+                      )
+                    )
+                  )
+                )
+              ),
+              React.createElement(
+                "div",
+                { className: "list" },
+                React.createElement(
+                  "div",
+                  { className: "list-scroll" },
+                  list.length === 0
+                    ? React.createElement(
+                        "div",
+                        { className: "empty-state" },
+                        "No medicines to display. Once your backend is running, results from MongoDB will appear here."
+                      )
+                    : list.map((m) =>
+                        React.createElement(
+                          "div",
+                          {
+                            key: m._id,
+                            className:
+                              "medicine-item" + (selected && selected._id === m._id ? " active" : ""),
+                            onClick: () => onItemClick(m),
+                          },
+                          React.createElement("div", { className: "avatar" }, firstLetter(m.name)),
+                          React.createElement(
+                            "div",
+                            { className: "item-main" },
+                            React.createElement(
+                              "div",
+                              { className: "item-title" },
+                              React.createElement("span", null, m.name),
+                              m.category
+                                ? React.createElement(
+                                    "span",
+                                    { className: "badge badge-soft" },
+                                    m.category
+                                  )
+                                : null
+                            ),
+                            m.saltComposition &&
+                              React.createElement(
+                                "div",
+                                { className: "item-subtitle" },
+                                m.saltComposition
+                              ),
+                            React.createElement(
+                              "div",
+                              { className: "item-badges" },
+                              m.manufacturer &&
+                                React.createElement(
+                                  "span",
+                                  { className: "badge" },
+                                  "By ",
+                                  m.manufacturer
+                                ),
+                              React.createElement(
+                                "span",
+                                { className: "badge" },
+                                "MongoDB \u00b7 CRUD"
+                              )
+                            )
+                          ),
+                          React.createElement("div", { className: "arrow" }, "\u2192")
+                        )
+                      )
+                )
+              ),
+              React.createElement(
+                "div",
+                { className: "chip-row" },
+                React.createElement("div", { className: "chip" }, "Analgesics"),
+                React.createElement("div", { className: "chip" }, "Antibiotics"),
+                React.createElement("div", { className: "chip" }, "Antihistamines"),
+                React.createElement("div", { className: "chip" }, "Chronic care"),
+                React.createElement("div", { className: "chip" }, "OTC")
+              )
+            ),
+            React.createElement(
+              "section",
+              { className: "pane" },
+              React.createElement("div", { className: "section-label" }, "DETAILS & API STATUS"),
+              React.createElement(
+                "div",
+                { className: "detail-card" },
+                selected
+                  ? React.createElement(
+                      React.Fragment,
+                      null,
+                      React.createElement(
+                        "div",
+                          { className: "detail-header" },
+                          React.createElement(
+                            "div",
+                            { className: "detail-avatar" },
+                            firstLetter(selected.name)
+                          ),
+                          React.createElement(
+                            "div",
+                            { className: "detail-headings" },
+                            React.createElement(
+                              "div",
+                              { className: "detail-title" },
+                              selected.name
+                            ),
+                            selected.saltComposition &&
+                              React.createElement(
+                                "div",
+                                { className: "detail-subtitle" },
+                                selected.saltComposition
+                              ),
+                            React.createElement(
+                              "div",
+                              { className: "detail-meta" },
+                              selected.manufacturer &&
+                                React.createElement(
+                                  "div",
+                                  { className: "detail-meta-item" },
+                                  "Manufacturer: ",
+                                  selected.manufacturer
+                                ),
+                              selected.category &&
+                                React.createElement(
+                                  "div",
+                                  { className: "detail-meta-item" },
+                                  "Category: ",
+                                  selected.category
+                                )
+                            )
+                          )
+                        ),
+                        React.createElement("div", { className: "divider" }),
+                        React.createElement(
+                          "div",
+                          { className: "detail-body" },
+                          selected.description
+                            ? selected.description
+                            : "No description is available for this medicine yet. You can add one via the backend using the MedixoInfo API.",
+                          React.createElement(
+                            "div",
+                            { className: "detail-tags" },
+                            React.createElement("div", { className: "tag" }, "Indexed by name"),
+                            React.createElement(
+                              "div",
+                              { className: "tag" },
+                              "Searchable by salt composition"
+                            ),
+                            React.createElement(
+                              "div",
+                              { className: "tag" },
+                              "Stored in MongoDB via Mongoose"
+                            )
+                          )
+                        )
+                      )
+                    : React.createElement(
+                        "div",
+                        { className: "detail-body" },
+                        "Select a medicine on the left to view detailed information about its composition, manufacturer, and use cases."
+                      ),
+                  React.createElement("div", { className: "divider" }),
+                  React.createElement(
+                    "div",
+                    { className: "detail-footer" },
+                    React.createElement(
+                      "div",
+                      { className: "badge-status" },
+                      React.createElement("span", {
+                        className:
+                          "status-dot " +
+                          (backendOnline === false || backendOnline === null ? "offline" : ""),
+                      }),
+                      backendOnline === null
+                        ? "Checking API status..."
+                        : backendOnline
+                        ? "API online \u00b7 Connected to Mongo"
+                        : "API offline \u00b7 Using demo data"
+                    ),
+                    React.createElement(
+                      "div",
+                      { className: "cta-row" },
+                      React.createElement(
+                        "button",
+                        {
+                          className: "btn btn-ghost",
+                          type: "button",
+                          onClick: () =>
+                            window.open(
+                              API_BASE + "/api/medicines",
+                              "_blank",
+                              "noopener,noreferrer"
+                            ),
+                        },
+                        React.createElement("span", null, "Open JSON API")
+                      ),
+                      React.createElement(
+                        "button",
+                        {
+                          className: "btn btn-primary",
+                          type: "button",
+                          onClick: () =>
+                            alert(
+                              "To add medicines, use a REST client (like Postman) and send a POST request to /api/medicines once your Node.js server and MongoDB are running."
+                            ),
+                        },
+                        React.createElement("span", null, "Add medicines via API")
+                      )
+                    )
+                  )
+                ),
+                React.createElement(
+                  "div",
+                  { className: "helper" },
+                  React.createElement(
+                    "span",
+                    null,
+                    "Backend uses Node.js, Express.js, and MongoDB.",
+                    " Start the API with"
+                  ),
+                  React.createElement("code", null, "cd server && npm install && npm run dev")
+                )
+              )
+            )
+          )
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(React.createElement(App));
+    </script>
+  </body>
+</html>
+
